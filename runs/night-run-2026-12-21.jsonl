@@ -1,0 +1,20 @@
+{"type":"run-start","runId":"run-2026-12-21T08:20:40.927Z","at":"2026-12-21T08:20:40.927Z","totalBatches":390,"intervalMs":60000,"seed":"flakecourt-night-2026-12-21","seededDemo":true,"disclosure":"Sample tests are seeded synthetic demo targets; see src/sample.js."}
+{"type":"result","testId":"checkout-total","file":"sample/checkout.test.js","iteration":0,"passed":true,"seeded":true,"failProbability":0,"error":null,"batch":0,"at":"2026-12-21T08:20:40.946Z"}
+{"type":"result","testId":"cache-race","file":"sample/cache.test.js","iteration":0,"passed":true,"seeded":true,"failProbability":0.25,"error":null,"batch":0,"at":"2026-12-21T08:20:40.946Z"}
+{"type":"result","testId":"timezone-boundary","file":"sample/time.test.js","iteration":0,"passed":true,"seeded":true,"failProbability":0.12,"error":null,"batch":0,"at":"2026-12-21T08:20:40.946Z"}
+{"type":"result","testId":"search-index-lag","file":"sample/search.test.js","iteration":0,"passed":true,"seeded":true,"failProbability":0.05,"error":null,"batch":0,"at":"2026-12-21T08:20:40.946Z"}
+{"type":"result","testId":"payment-gateway","file":"sample/payment.test.js","iteration":0,"passed":true,"seeded":true,"failProbability":0.98,"error":null,"batch":0,"at":"2026-12-21T08:20:40.946Z"}
+{"type":"checkpoint","batch":0,"at":"2026-12-21T08:20:40.946Z","results":5}
+{"type":"result","testId":"checkout-total","file":"sample/checkout.test.js","iteration":1,"passed":true,"seeded":true,"failProbability":0,"error":null,"batch":1,"at":"2026-12-21T08:21:41.222Z"}
+{"type":"result","testId":"cache-race","file":"sample/cache.test.js","iteration":1,"passed":false,"seeded":true,"failProbability":0.25,"error":"seeded failure (seeded flaky: race between cache fill and read)","batch":1,"at":"2026-12-21T08:21:41.222Z"}
+{"type":"result","testId":"timezone-boundary","file":"sample/time.test.js","iteration":1,"passed":false,"seeded":true,"failProbability":0.12,"error":"seeded failure (seeded flaky: midnight-boundary assumption)","batch":1,"at":"2026-12-21T08:21:41.222Z"}
+{"type":"result","testId":"search-index-lag","file":"sample/search.test.js","iteration":1,"passed":true,"seeded":true,"failProbability":0.05,"error":null,"batch":1,"at":"2026-12-21T08:21:41.222Z"}
+{"type":"result","testId":"payment-gateway","file":"sample/payment.test.js","iteration":1,"passed":false,"seeded":true,"failProbability":0.98,"error":"seeded failure (seeded broken: fails almost always, not flaky)","batch":1,"at":"2026-12-21T08:21:41.222Z"}
+{"type":"checkpoint","batch":1,"at":"2026-12-21T08:21:41.222Z","results":5}
+{"type":"run-resume","runId":"run-2026-12-21T08:22:59.831Z","at":"2026-12-21T08:22:59.832Z","resumedFromBatch":2,"completedBatches":2}
+{"type":"result","testId":"checkout-total","file":"sample/checkout.test.js","iteration":2,"passed":true,"seeded":true,"failProbability":0,"error":null,"batch":2,"at":"2026-12-21T08:22:59.848Z"}
+{"type":"result","testId":"cache-race","file":"sample/cache.test.js","iteration":2,"passed":false,"seeded":true,"failProbability":0.25,"error":"seeded failure (seeded flaky: race between cache fill and read)","batch":2,"at":"2026-12-21T08:22:59.848Z"}
+{"type":"result","testId":"timezone-boundary","file":"sample/time.test.js","iteration":2,"passed":true,"seeded":true,"failProbability":0.12,"error":null,"batch":2,"at":"2026-12-21T08:22:59.848Z"}
+{"type":"result","testId":"search-index-lag","file":"sample/search.test.js","iteration":2,"passed":true,"seeded":true,"failProbability":0.05,"error":null,"batch":2,"at":"2026-12-21T08:22:59.848Z"}
+{"type":"result","testId":"payment-gateway","file":"sample/payment.test.js","iteration":2,"passed":false,"seeded":true,"failProbability":0.98,"error":"seeded failure (seeded broken: fails almost always, not flaky)","batch":2,"at":"2026-12-21T08:22:59.848Z"}
+{"type":"checkpoint","batch":2,"at":"2026-12-21T08:22:59.849Z","results":5}

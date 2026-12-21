@@ -1,0 +1,38 @@
+pull-the-plug test 2026-12-21T08:21:06Z UTC / 2026-12-21 15:21:06 WIB
+cmd: node src/cli.js soak --log runs/pull-the-plug.jsonl --state runs/pull-the-plug.state.json --batches 40 --interval-ms 500
+soak pid=17219
+[flakecourt] soak start/resume log=runs/pull-the-plug.jsonl batches=40 intervalMs=500 at=2026-12-21T08:21:06.761Z
+[flakecourt] checkpoint batch=0 at=2026-12-21T08:21:06.813Z
+[flakecourt] checkpoint batch=10 at=2026-12-21T08:21:12.057Z
+checkpoints before kill: 11
+kill -9 17219 at 2026-12-21T08:21:12Z
+killed exit=137
+state after kill:
+{
+  "runId": "run-2026-12-21T08:21:06.765Z",
+  "startedAt": "2026-12-21T08:21:06.765Z",
+  "updatedAt": "2026-12-21T08:21:12.055Z",
+  "totalBatches": 40,
+  "intervalMs": 500,
+  "nextBatch": 11,
+  "done": false
+}
+--- resume same command ---
+[flakecourt] soak start/resume log=runs/pull-the-plug.jsonl batches=40 intervalMs=500 at=2026-12-21T08:21:12.824Z
+[flakecourt] checkpoint batch=20 at=2026-12-21T08:21:17.743Z
+[flakecourt] checkpoint batch=30 at=2026-12-21T08:21:23.065Z
+[flakecourt] soak done resumedFrom=11 ranThisProcess=29 total=40 at=2026-12-21T08:21:27.941Z
+--- verification ---
+checkpoints: 40 unique: 40 range: 0 - 39
+results: 200 expected: 200
+batches with !=5 results: []
+resume records: [
+  {
+    type: 'run-resume',
+    runId: 'run-2026-12-21T08:21:12.827Z',
+    at: '2026-12-21T08:21:12.828Z',
+    resumedFromBatch: 11,
+    completedBatches: 11
+  }
+]
+complete: true

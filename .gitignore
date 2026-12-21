@@ -1,0 +1,5 @@
+node_modules/
+*.pid
+runs/*.state.json
+runs/*.stdout.log
+.omega/

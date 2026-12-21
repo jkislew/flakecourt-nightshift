@@ -1,0 +1,56 @@
+== FlakeCourt demo (seeded synthetic sample tests, disclosed) ==
+-- 1. Unit tests --
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 813.991226
+-- 2. Short soak: 60 batches --
+[flakecourt] soak start/resume log=runs/demo.jsonl batches=60 intervalMs=0 at=2026-12-21T08:21:00.836Z
+[flakecourt] checkpoint batch=0 at=2026-12-21T08:21:00.932Z
+[flakecourt] checkpoint batch=10 at=2026-12-21T08:21:01.168Z
+[flakecourt] checkpoint batch=20 at=2026-12-21T08:21:01.432Z
+[flakecourt] checkpoint batch=30 at=2026-12-21T08:21:01.713Z
+[flakecourt] checkpoint batch=40 at=2026-12-21T08:21:01.920Z
+[flakecourt] checkpoint batch=50 at=2026-12-21T08:21:02.129Z
+[flakecourt] soak done resumedFrom=0 ranThisProcess=60 total=60 at=2026-12-21T08:21:02.357Z
+-- 3. Dispatcher prepares Tirion prompt files (Tirion itself not run) --
+dispatcher prepared 4 Tirion prompt file(s) (Tirion not run by this tool):
+- prompts/payment-gateway.prompt.md
+- prompts/timezone-boundary.prompt.md
+- prompts/cache-race.prompt.md
+- prompts/search-index-lag.prompt.md
+-- 4. Morning report --
+wrote docs/morning-report-demo.md
+# FlakeCourt morning report
+
+- Log: `runs/demo.jsonl`
+- Run started: 2026-12-21T08:21:00.838Z (UTC)
+- Last record: 2026-12-21T08:21:02.333Z (UTC) — elapsed 0.00 h
+- Batches checkpointed: 60 / 60
+- Status: COMPLETE
+- Resumes after interruption: 0
+- Disclosure: sample tests are seeded synthetic demo targets (see src/sample.js).
+
+| Test | File | Runs | Failures | Flake rate | Wilson 95% CI | Verdict |
+|---|---|---:|---:|---:|---|---|
+| payment-gateway | sample/payment.test.js | 60 | 59 | 98.3% | 91.1%–99.7% | broken |
+| timezone-boundary | sample/time.test.js | 60 | 10 | 16.7% | 9.3%–28.0% | flaky |
+| cache-race | sample/cache.test.js | 60 | 7 | 11.7% | 5.8%–22.2% | flaky |
+| search-index-lag | sample/search.test.js | 60 | 3 | 5.0% | 1.7%–13.7% | flaky |
+| checkout-total | sample/checkout.test.js | 60 | 0 | 0.0% | 0.0%–6.0% | stable |
+
+## Verdicts
+- Flaky (fix or quarantine with evidence): timezone-boundary, cache-race, search-index-lag
+- Broken, not flaky (real bug, do not retry-mask): payment-gateway
+- Stable: checkout-total
+
+## Honest limitations
+- Seeded demo data: rates reflect seeded probabilities, not a production suite.
+- No fix is claimed here. Dispatcher prompts are prepared for Tirion;
+  a fix only counts after the verifier re-soak shows a lower rate.
+
+== Demo done ==
