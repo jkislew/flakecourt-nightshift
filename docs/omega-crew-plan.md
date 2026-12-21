@@ -42,3 +42,20 @@ Open questions before this can be called real:
 
 Until those are answered by a real run, FlakeCourt does not claim
 "agents running on Omega".
+
+## Update 21 Dec 2026 ~16:35 WIB — Omega EXECUTED (owner approved)
+
+- `omega --help`, `omega doctor`, `omega auth status` ran for real
+  (@future-agi/omega 1.8.3, Node v24.22.1). Doctor: core OK; warnings =
+  no AI connection, shell sandbox, browser tools not ready.
+- No model provider is configured (35 listed, none connected) — a real
+  LLM still needs owner sign-in or a free-tier API key via secure path.
+- Scaffolded a real project: `omega init omega-crew --model echo
+  --category engineering` → `omega-crew/` (agent spec, workflow, eval).
+- `omega validate --spec omega-crew/omega.agent.json` → OK (exit 0,
+  no unresolved tools/skills). `omega workflow validate` → ok:true.
+- `omega run --spec omega.agent.json --input "..."` → ran
+  flakecourt-night-crew on the built-in **echo** model (no API key),
+  output was the echo of the input. Honest limit: echo proves the
+  Omega runtime/spec path executes; it is NOT an LLM crew doing
+  reasoning yet. Deterministic soak/stats/report remain the real work.
