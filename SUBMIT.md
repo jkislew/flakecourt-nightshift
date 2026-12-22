@@ -17,8 +17,7 @@ prompts, and a verifier re-soak that rejects statistically unclear fixes.
 Kill it mid-run and it resumes from the last checkpoint without redoing
 finished batches — proven with a real `kill -9` test in the repo.
 Sample tests are seeded synthetic demo targets, disclosed in code and
-README. The ≥6 h unattended run started 21 Dec 2026 15:20 WIB; its JSONL
-log is in `runs/`.
+README. The ≥6 h unattended run started 21 Dec 2026 15:20 WIB; its JSONL log is in `runs/` (resumed after interruptions, disclosed honestly — not continuous).
 
 ## Remaining checklist (owner / browser steps)
 
